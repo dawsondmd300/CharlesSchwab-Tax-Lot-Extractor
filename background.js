@@ -235,12 +235,19 @@ function downloadFile(data, format) {
 
     const rows = [headers.join(",")];
 
+    function maskAccountId(accountId) {
+      return accountId.replace(/(holdingsAccount_)(\w+)/, (_, prefix, num) => {
+        const keepCount = Math.min(4, num.length);
+        return prefix + 'X'.repeat(num.length - keepCount) + num.slice(-keepCount);
+      });
+    }
+
     Object.entries(taxLotData).forEach(([accountId, symbolArray]) => {
       symbolArray.forEach((symbolObj) => {
         Object.entries(symbolObj).forEach(([symbol, lots]) => {
           lots.forEach((lot) => {
             const row = [
-              accountId,
+              maskAccountId(accountId),
               symbol,
               lot.open_date,
               lot.quantity,
