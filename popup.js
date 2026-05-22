@@ -7,6 +7,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   const progressEl = document.getElementById('progress');
   const errorDisplay = document.getElementById('errorDisplay');
 
+  // Stamp the title with the version from manifest.json
+  const { version } = chrome.runtime.getManifest();
+  document.querySelector('h1').textContent = `My Tax Lot Extractor v${version}`;
+
   // Load initial state
   await updateUI();
 
