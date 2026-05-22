@@ -165,6 +165,10 @@ async function processNextButton() {
     }
   } catch (error) {
     log(`Error processing button ${currentPosition} after all retries:`, error);
+
+    // Ensure any open overlay is dismissed so the next symbol starts clean
+    await dismissOpenOverlay();
+
     // Attempt to get symbol/account from the fresh DOM for the error record
     const freshButtons = findNextStepButtons();
     const freshButton = freshButtons[extractionState.currentIndex];
